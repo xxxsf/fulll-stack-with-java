@@ -28,13 +28,18 @@ public class UserService {
 
     public UserDto save(UserDto dto) {
         User user = UserMapper.toEntity(dto);
+        System.out.println("准备保存用户: " + dto);
+        
         User saved = userRepository.save(user);
+        System.out.println("用户保存成功: " + saved);
+        
         return UserMapper.toDto(saved);
     }
 
     public Optional<UserDto> update(Long id, UserDto payload) {
         return userRepository.findById(id).map(existing -> {
             existing.setName(payload.getName());
+            existing.setEmail(payload.getEmail());
             existing.setAge(payload.getAge());
             existing.setRole(payload.getRole());
             User updated = userRepository.save(existing);

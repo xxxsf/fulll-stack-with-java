@@ -25,7 +25,7 @@ export default function Home() {
       const res = await fetch(`${base}/api/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'FrontendUser', age: 25, role: 'USER' })
+        body: JSON.stringify({ name: 'FrontendUser', age: 25, role: 'USER', email: 'frontend.user@11.com' })
       })
       if (res.ok) {
         await fetchUsers()
@@ -45,13 +45,13 @@ export default function Home() {
       ) : Array.isArray(users) ? (
         <ul>
           {users.map((u) => (
-            <li key={u.id}>{u.name} ({u.age}) — {u.role}</li>
+            <li key={u.id}>{u.name} ({u.age}) — {u.role} — {u.email}</li>
           ))}
         </ul>
       ) : users && users.content ? (
         <ul>
           {users.content.map((u) => (
-            <li key={u.id}>{u.name} ({u.age}) — {u.role}</li>
+            <li key={u.id}>{u.name} ({u.age}) — {u.role} — {u.email}</li>
           ))}
         </ul>
       ) : (

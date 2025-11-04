@@ -26,6 +26,10 @@ public class User {
     @NotBlank(message = "role不能为空")
     @Size(max = 50, message = "role长度不能超过50")
     private String role;
+
+    @NotBlank(message = "email 不能为空")
+    @Email(message = "email 格式错误")
+    private String email;
     
     // Getters and Setters
     public Long getId() {
@@ -42,6 +46,14 @@ public class User {
     
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getEmail() {
+        return email;
     }
     
     public int getAge() {

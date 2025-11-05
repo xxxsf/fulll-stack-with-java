@@ -25,8 +25,41 @@ cd frontend && npm run dev
 ## 4、打开浏览器访问 `http://localhost:3000`，接口联调。
 
 
+# 知识点学习
+1、Maven /ˈmeɪvən/ 和 Gradle /ˈɡræd (ə) l/
+Maven 和 Gradle 都是 Java 项目的构建工具，核心作用是帮你自动化管理项目的依赖（比如引入第三方库）、编译代码、打包（生成 jar/war 等文件）、运行测试等流程，避免手动操作的繁琐和错误。
 
-项目开发运行指南：
+2、形如：import org.springframework.boot.SpringApplication; 的包来自哪里？
+这是 Spring Boot 提供的类，用于启动 Spring Boot 应用。pom.xml 已经声明了，不需要额外引入。构建工具（Maven）根据 pom.xml 下载依赖 JAR 到本地仓库。
+
+3、根目录 pom.xml
+Maven 读取 pom.xml ，根据 groupId/artifactId/version 下载对应 JAR 到本地仓库（ ~/.m2/repository ），并把它们加入类路径。
+
+相当于前端的 package.json ，用于管理项目依赖（比如 Spring Boot 依赖）。
+
+4、DAO（Data Access Object）层
+DAO 层负责与数据库交互，执行 CRUD 操作。
+这个项目已经有“DAO 职责”的层，只是用 Spring Data 的“Repository 模式”来实现，而不是传统命名为 dao
+
+5、`DTO`（Data Transfer Object）层作用
+面向接口契约，是“接口层的专用数据模型”，用来在请求和响应中传递数据。（有校验字段的功能，如 @NotBlank 、 @Email ）定义输入合法性。
+
+6、Entity 面向数据库，是“数据库层的专用数据模型”，用来映射数据库表。
+
+7、mapper 干嘛的？
+把一种对象转换成另一种对象，充当“翻译官”。在你这个项目里， mapper 负责把接口用的 DTO 和数据库用的 Entity 互相转换。
+
+# 数据流向
+前端请求 -> 控制器（UserController） -> DTO 转换实体（使用 UserMapper） -> 业务处理（service） ->  数据访问（UserRepository调用JPA与数据库交互 增删改查）-> 返回结果（实体转DTO，Spring序列化为JSON给前端）
+
+应用入口： DemoApplication 启动 Spring Boot，扫描 com.example.demo 及其子包，组件就绪。
+异常与跨域：有异常时由 GlobalExceptionHandler 统一返回错误结构；
+跨域由 WebConfig 放行；
+数据库迁移由 FlywayConfig 管理启动时的修复与迁移。
+构建与依赖： pom.xml
+
+
+# 项目开发运行指南：
 
 后端（Spring Boot）
 - 开发环境启动：在项目根目录运行 `./mvnw spring-boot:run`（默认端口 `8080`）。
